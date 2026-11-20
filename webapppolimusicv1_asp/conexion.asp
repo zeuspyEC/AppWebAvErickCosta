@@ -1,0 +1,87 @@
+<%
+' ---------------------------------------------------------------
+'  conexion.asp - conexión a BDD_PoliMusic y utilidades comunes
+'  Se incluye en todas las páginas con <!--#include file="conexion.asp"-->
+' ---------------------------------------------------------------
+Option Explicit
+Session.CodePage = 65001
+Response.Charset = "utf-8"
+
+' ADODB + proveedor OLE DB. Se usa el login de la aplicación creado por el
+' script de base de datos (no el usuario sa).
+' SQLOLEDB (el proveedor clásico) solo conecta por TCP/IP; MSOLEDBSQL es su
+' reemplazo actual y además funciona por memoria compartida en el mismo equipo.
+Const CADENA_CONEXION = "Provider=MSOLEDBSQL;Data Source=localhost;Initial Catalog=BDD_PoliMusic;User ID=usr_polimusic;Password=Politecnica1;TrustServerCertificate=yes;"
+
+' Constantes de ADO (no vienen definidas en VBScript)
+Const adInteger = 3
+Const adVarChar = 200
+Const adParamInput = 1
+Const adCmdText = 1
+
+Const RUTA_CANCIONES = "SongFilesAndImages_resources/SongFiles/"
+Const ROL_NORMAL = 0
+Const ROL_ADMIN = 1
+
+Function AbrirConexion()
+    Dim cn
+    Set cn = Server.CreateObject("ADODB.Connection")
+    cn.Open CADENA_CONEXION
+    Set AbrirConexion = cn
+End Function
+
+' Crea un comando parametrizado: los valores nunca se concatenan al SQL,
+' así se evita la inyección SQL en el login y en el CRUD.
+Function NuevoComando(cn, sql)
+    Dim cmd
+    Set cmd = Server.CreateObject("ADODB.Command")
+    Set cmd.ActiveConnection = cn
+    cmd.CommandText = sql
+    cmd.CommandType = adCmdText
+    Set NuevoComando = cmd
+End Function
+
+Sub ParamTexto(cmd, valor, largo)
+    cmd.Parameters.Append cmd.CreateParameter(, adVarChar, adParamInput, largo, valor)
+End Sub
+
+Sub ParamEntero(cmd, valor)
+    cmd.Parameters.Append cmd.CreateParameter(, adInteger, adParamInput, , CLng(valor))
+End Sub
+
+' Escapa texto antes de escribirlo en el HTML (evita XSS)
+Function H(texto)
+    H = Server.HTMLEncode(texto & "")
+End Function
+
+' El script guarda rutas al estilo ASP.NET ("~/songFiles/x.mp3"); aquí se
+' convierten a la carpeta de recursos de esta aplicación.
+Function UrlCancion(ruta)
+    Dim archivo
+    archivo = Mid(ruta, InStrRev(Replace(ruta, "\", "/"), "/") + 1)
+    UrlCancion = RUTA_CANCIONES & Server.URLPathEncode(archivo)
+End Function
+
+Function EsAdmin()
+    EsAdmin = (Session("rol") = ROL_ADMIN)
+End Function
+
+Sub ExigirSesion()
+    If Session("usuario") = "" Then
+        Response.Redirect "login.asp"
+    End If
+End Sub
+
+Sub ExigirAdmin()
+    ExigirSesion
+    If Not EsAdmin() Then
+        Response.Status = "403 Forbidden"
+        Response.Write "Acceso denegado: solo el administrador puede modificar canciones."
+        Response.End
+    End If
+End Sub
+
+Function NombreRol(rol)
+    If rol = ROL_ADMIN Then NombreRol = "Administrador" Else NombreRol = "Usuario"
+End Function
+%>
