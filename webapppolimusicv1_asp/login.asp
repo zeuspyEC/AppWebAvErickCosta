@@ -21,7 +21,7 @@ If Request.ServerVariables("REQUEST_METHOD") = "POST" Then
 
         ' Se compara la clave en el servidor; el mensaje no dice si falló el usuario o la clave
         If Not rs.EOF Then
-            If rs("PASSWORD") = clave Then
+            If ClaveCorrecta(rs("PASSWORD") & "", clave) Then
                 Session("idUsuario") = CLng(rs("ID_USER"))
                 Session("usuario") = rs("USERNAME") & ""
                 Session("rol") = CLng(rs("USER_TYPE"))

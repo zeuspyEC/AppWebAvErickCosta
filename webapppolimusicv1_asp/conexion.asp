@@ -62,6 +62,25 @@ Function UrlCancion(ruta)
     UrlCancion = RUTA_CANCIONES & Server.URLPathEncode(archivo)
 End Function
 
+' Hash SHA1 en hexadecimal (mismo formato que Util.Hash de la versión ASP.NET).
+' VBScript no trae SHA1: se usan las clases COM de .NET Framework.
+Function Sha1Hex(texto)
+    Dim enc, sha, bytes, i, r
+    Set enc = Server.CreateObject("System.Text.UTF8Encoding")
+    Set sha = Server.CreateObject("System.Security.Cryptography.SHA1Managed")
+    bytes = sha.ComputeHash_2(enc.GetBytes_4(texto))
+    For i = 1 To LenB(bytes)
+        r = r & Right("0" & Hex(AscB(MidB(bytes, i, 1))), 2)
+    Next
+    Sha1Hex = r
+End Function
+
+' La base guarda claves en texto plano (datos iniciales) y en SHA1 (usuarios
+' registrados desde la versión ASP.NET); se aceptan ambas.
+Function ClaveCorrecta(guardada, ingresada)
+    ClaveCorrecta = (guardada = ingresada) Or (UCase(guardada) = Sha1Hex(ingresada))
+End Function
+
 Function EsAdmin()
     EsAdmin = (Session("rol") = ROL_ADMIN)
 End Function
