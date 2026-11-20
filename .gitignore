@@ -1,0 +1,13 @@
+# Visual Studio / .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+packages/
+# Evidencias y entregables se manejan fuera del repositorio
+evidencias/
+entregables/
+*.zip
+*.pdf
+Thumbs.db
