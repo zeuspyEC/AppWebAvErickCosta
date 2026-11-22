@@ -9,9 +9,11 @@ Response.Charset = "utf-8"
 
 ' ADODB + proveedor OLE DB. Se usa el login de la aplicación creado por el
 ' script de base de datos (no el usuario sa).
-' SQLOLEDB (el proveedor clásico) solo conecta por TCP/IP; MSOLEDBSQL es su
-' reemplazo actual y además funciona por memoria compartida en el mismo equipo.
-Const CADENA_CONEXION = "Provider=MSOLEDBSQL;Data Source=localhost;Initial Catalog=BDD_PoliMusic;User ID=usr_polimusic;Password=Politecnica1;TrustServerCertificate=yes;"
+' SQLOLEDB es el proveedor clásico que pide la guía y viene con Windows.
+' Requisito: TCP/IP habilitado en SQL Server (puerto 1433), porque SQLOLEDB
+' no usa memoria compartida. Si TCP/IP está apagado, cambiar el proveedor por
+' MSOLEDBSQL (su reemplazo actual) y agregar TrustServerCertificate=yes;
+Const CADENA_CONEXION = "Provider=SQLOLEDB;Data Source=localhost,1433;Initial Catalog=BDD_PoliMusic;User ID=usr_polimusic;Password=Politecnica1;"
 
 ' Constantes de ADO (no vienen definidas en VBScript)
 Const adInteger = 3
