@@ -1,10 +1,11 @@
 <Solution>
   <Folder Name="/WebAppPoliMusicV2_ASPX_F2.0/">
-    <Project Path="WebAppPoliMusicV2_ASPX_F2.0/WebAppPoliMusicV2/WebAppPoliMusicV2.csproj" />
+    <Project Path="WebAppPoliMusicV2_ASPX_F2.0/WebAppPoliMusicV2/WebAppPoliMusicV2.csproj" Id="28dc7e54-1b38-4980-b7ae-920f19c32732" />
   </Folder>
   <Folder Name="/WebAppPoliMusicV3_ASPX_F4.8_NLAYER/">
-    <Project Path="WebAppPoliMusicV3_ASPX_F4.8_NLAYER/BLL.PoliMusicV3/BLL.PoliMusicV3.csproj" />
-    <Project Path="WebAppPoliMusicV3_ASPX_F4.8_NLAYER/DAL.PoliMusicV3/DAL.PoliMusicV3.csproj" />
-    <Project Path="WebAppPoliMusicV3_ASPX_F4.8_NLAYER/EntityLayer.PoliMusicV3/EntityLayer.PoliMusicV3.csproj" />
+    <Project Path="WebAppPoliMusicV3_ASPX_F4.8_NLAYER/WebAppPoliMusicV3/WebAppPoliMusicV3.csproj" Id="0685d3a0-89fe-4547-b73b-022e2a461d53" />
+    <Project Path="WebAppPoliMusicV3_ASPX_F4.8_NLAYER/BLL.PoliMusicV3/BLL.PoliMusicV3.csproj" Id="d5c11728-d67a-46f9-8325-153076942175" />
+    <Project Path="WebAppPoliMusicV3_ASPX_F4.8_NLAYER/DAL.PoliMusicV3/DAL.PoliMusicV3.csproj" Id="945f1d80-33f6-4b2e-8c48-be5b68543e77" />
+    <Project Path="WebAppPoliMusicV3_ASPX_F4.8_NLAYER/EntityLayer.PoliMusicV3/EntityLayer.PoliMusicV3.csproj" Id="131832ee-9651-40e9-acf9-c1d0736c8ab7" />
   </Folder>
 </Solution>
