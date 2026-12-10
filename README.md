@@ -2,15 +2,16 @@
 
 Aplicaciones Web Avanzadas · EPN – FIS · GR2SW · Erick Costa
 
-Tres versiones de la aplicación PoliMusic sobre la misma base `BDD_PoliMusic` (SQL Server):
+Cuatro versiones de la aplicación PoliMusic sobre la misma base `BDD_PoliMusic` (SQL Server):
 
 | Carpeta | Laboratorio | Tecnología | Arquitectura |
 |---|---|---|---|
 | `webapppolimusicv1_asp` | Lab 02 | ASP clásico (VBScript + ADO, proveedor SQLOLEDB) | Páginas sueltas |
 | `WebAppPoliMusicV2_ASPX_F2.0` | Lab 03 | ASP.NET Web Forms, .NET Framework 2.0 | Monolítica de una capa |
 | `WebAppPoliMusicV3_ASPX_F4.8_NLAYER` | Lab 04 | ASP.NET Web Forms, .NET Framework 4.8 | N-Layer |
+| `WebAppPoliMusicV4_ASPX_ASMX_F4.8` | Labs 07 y 08 | ASMX (SOAP + XML), ASP.NET Web API 2 (REST + XML) y Web Forms, .NET Framework 4.8 | Orientada a servicios |
 
-La solución `SlnAppPoliMusic.slnx` agrupa la V2 y los cuatro proyectos de la V3.
+La solución `SlnAppPoliMusic.slnx` agrupa la V2, los cuatro proyectos de la V3 y los tres de la V4.
 
 ## V3 N-Layer
 
@@ -27,6 +28,24 @@ La capa web referencia solo a BLL y EntityLayer; nunca a la DAL.
 - Página Canciones con GridView y barra de reproducción. Cada reproducción suma en `TBL_SONG.PLAYS` mediante `Play.ashx`.
 - CRUD de canciones solo para el administrador.
 
+## V4 Servicios web
+
+```
+WebAppPoliMusicV4 (Web Forms, puerto 51491)
+   ├── SOAP + XML ──> WebServicePoliMusicV4    (ASMX, puerto 51490)      ──> BDD_PoliMusic
+   └── REST + XML ──> WebApiPoliMusicRestXMLV4 (Web API 2, puerto 51492) ──> BDD_PoliMusic
+```
+
+La aplicación web no se conecta a la base de datos: solo consume los dos servicios.
+
+| Servicio | Operaciones |
+|---|---|
+| `WebServiceSong.asmx` | `ReadDataSet`, `Read`, `Create`, `Update`, `Delete` |
+| `/api/Song` | `GET`, `GET /{id}`, `POST` (201), `PUT /{id}` (204), `DELETE /{id}` (200) |
+
+- La API responde en XML por defecto y en JSON si el cliente envía `Accept: application/json`. La documentación está en `/Help`.
+- `Song.aspx` muestra una rejilla por consumo: REST, SOAP con objetos y SOAP con `DataSet`.
+
 ## Requisitos
 
 1. SQL Server con autenticación mixta y **TCP/IP habilitado en el puerto 1433**. SQLOLEDB (V1) no usa memoria compartida.
@@ -38,5 +57,7 @@ La capa web referencia solo a BLL y EntityLayer; nunca a la DAL.
 
 - **V1**: sitio de IIS / IIS Express con ASP clásico habilitado. Para subir canciones se amplía `maxRequestEntityAllowed` en la sección `asp` de la configuración.
 - **V2 y V3**: abrir `SlnAppPoliMusic.slnx`, elegir el proyecto de inicio y ejecutar con IIS Express. La V3 usa `http://localhost:53403/` y arranca en `Default`, que redirige a `Login` si no hay sesión.
+
+- **V4**: iniciar sin depurar `WebServicePoliMusicV4` y `WebApiPoliMusicRestXMLV4`, y después `WebAppPoliMusicV4`. Las direcciones de los servicios están en el `Web.config` de la aplicación web.
 
 > La V3 normaliza el `HintPath` de `Microsoft.CodeDom.Providers.DotNetCompilerPlatform` con `GetFullPath`. La ruta relativa `..\..\packages\...` supera los 260 caracteres. Sin ese cambio, MSBuild no copia la DLL a `bin` y el sitio falla con *"No se pudo ubicar el tipo de proveedor CodeDom"*.
