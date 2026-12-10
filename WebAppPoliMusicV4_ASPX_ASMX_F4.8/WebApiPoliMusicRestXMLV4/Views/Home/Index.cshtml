@@ -1,0 +1,20 @@
+@{
+    ViewBag.Title = "Inicio";
+}
+
+<main>
+    <section class="portada">
+        <div>
+            <p class="sobretitulo">PoliMusic V4</p>
+            <h1>API REST + XML de canciones</h1>
+            <p class="lead">Expone las operaciones CRUD de la tabla TBL_SONG para que cualquier cliente HTTP las consuma.</p>
+            @Html.ActionLink("Ver documentación de la API", "Index", "Help", new { area = "HelpPage" }, new { @class = "btn btn-pm btn-lg mt-2" })
+        </div>
+        <span class="onda gigante" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </section>
+
+    <section class="tarjeta-pm recurso">
+        <p class="sobretitulo">Recurso</p>
+        <p class="mb-0"><a href="~/api/Song"><code>/api/Song</code></a> admite GET, POST, PUT y DELETE. Responde en XML y entrega JSON si el cliente lo solicita.</p>
+    </section>
+</main>
