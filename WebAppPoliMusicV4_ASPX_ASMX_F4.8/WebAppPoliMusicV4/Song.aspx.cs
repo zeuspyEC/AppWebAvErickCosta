@@ -1,7 +1,14 @@
 using System;
+using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.IO;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Threading.Tasks;
 using System.Web.UI;
+using System.Xml.Serialization;
+using WebAppPoliMusicV4.Models;
 
 namespace WebAppPoliMusicV4
 {
@@ -13,6 +20,33 @@ namespace WebAppPoliMusicV4
             {
                 BindData();
                 BindDataSet();
+                RegisterAsyncTask(new PageAsyncTask(LoadSongsRestXml));
+            }
+        }
+
+        private async Task LoadSongsRestXml()
+        {
+            string apiSongUrl = ConfigurationManager.AppSettings["ApiSongUrl"];
+            try
+            {
+                using (HttpClient client = new HttpClient())
+                {
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/xml"));
+                    HttpResponseMessage response = await client.GetAsync(apiSongUrl);
+                    response.EnsureSuccessStatusCode();
+
+                    using (Stream xml = await response.Content.ReadAsStreamAsync())
+                    {
+                        var serializer = new XmlSerializer(typeof(List<SongModel>));
+                        gridViewSongRestXml.DataSource = (List<SongModel>)serializer.Deserialize(xml);
+                        gridViewSongRestXml.DataBind();
+                    }
+                }
+            }
+            catch (HttpRequestException)
+            {
+                lblErrorRest.Text = "No se pudo consultar la API REST en " + apiSongUrl;
+                lblErrorRest.Visible = true;
             }
         }
 

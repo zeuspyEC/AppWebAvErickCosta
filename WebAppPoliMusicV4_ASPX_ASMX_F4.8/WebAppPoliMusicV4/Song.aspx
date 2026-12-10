@@ -1,4 +1,4 @@
-<%@ Page Title="Song" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Song.aspx.cs" Inherits="WebAppPoliMusicV4.Song" %>
+<%@ Page Title="Song" Async="true" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Song.aspx.cs" Inherits="WebAppPoliMusicV4.Song" %>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
     <main>
@@ -6,6 +6,12 @@
             <p class="sobretitulo">Catálogo</p>
             <h1>Canciones</h1>
         </div>
+
+        <section class="tarjeta-pm consumo">
+            <h2 class="consumo-titulo">Datos obtenidos de llamada a servicio <span class="servicio rest">REST + XML</span><code>GET /api/Song</code></h2>
+            <asp:GridView ID="gridViewSongRestXml" runat="server" CssClass="table tabla-canciones" GridLines="None" />
+            <asp:Label ID="lblErrorRest" runat="server" CssClass="alert alert-danger d-block m-3" Visible="false" />
+        </section>
 
         <section class="tarjeta-pm consumo">
             <h2 class="consumo-titulo">Datos obtenidos de llamada a servicio <span class="servicio">SOAP + XML</span><code>Read()</code></h2>
