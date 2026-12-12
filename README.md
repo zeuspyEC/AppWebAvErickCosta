@@ -61,3 +61,7 @@ La aplicación web no se conecta a la base de datos: solo consume los dos servic
 - **V4**: iniciar sin depurar `WebServicePoliMusicV4` y `WebApiPoliMusicRestXMLV4`, y después `WebAppPoliMusicV4`. Las direcciones de los servicios están en el `Web.config` de la aplicación web.
 
 > La V3 normaliza el `HintPath` de `Microsoft.CodeDom.Providers.DotNetCompilerPlatform` con `GetFullPath`. La ruta relativa `..\..\packages\...` supera los 260 caracteres. Sin ese cambio, MSBuild no copia la DLL a `bin` y el sitio falla con *"No se pudo ubicar el tipo de proveedor CodeDom"*.
+
+## Licencia
+
+[MIT](LICENSE) © 2026 zeuspyEC. Trabajo individual de la asignatura Aplicaciones Web Avanzadas (EPN): el código propio es MIT. **No** pasan a ser MIT por estar aquí: Bootstrap y jQuery (MIT de sus autores, ver la cabecera de cada archivo), Modernizr, los scripts de ASP.NET de Microsoft (`Scripts/WebForms`, MSAjax) y los paquetes NuGet, ni el código que generan las plantillas de Visual Studio; todos conservan sus licencias.
