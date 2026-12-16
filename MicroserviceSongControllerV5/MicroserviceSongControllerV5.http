@@ -1,0 +1,24 @@
+@HostAddress = http://localhost:5065
+
+### READ: todas las canciones
+GET {{HostAddress}}/api/songs
+Accept: application/json
+
+### READ: una canción
+GET {{HostAddress}}/api/songs/1
+Accept: application/json
+
+### CREATE
+POST {{HostAddress}}/api/songs
+Content-Type: application/json
+
+{ "name": "Controller Erick.Costa", "path": "../songFiles/controller-erick.mp3", "plays": 0 }
+
+### UPDATE
+PUT {{HostAddress}}/api/songs/8
+Content-Type: application/json
+
+{ "name": "Controller Erick.Costa v2", "path": "../songFiles/controller-erick-v2.mp3", "plays": 7 }
+
+### DELETE
+DELETE {{HostAddress}}/api/songs/8

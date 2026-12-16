@@ -13,5 +13,6 @@
     <Project Path="WebAppPoliMusicV4_ASPX_ASMX_F4.8/WebApiPoliMusicRestXMLV4/WebApiPoliMusicRestXMLV4.csproj" Id="d27f6c50-9b3e-4a11-8c74-3f5e1b6a2c03" />
     <Project Path="WebAppPoliMusicV4_ASPX_ASMX_F4.8/WebAppPoliMusicV4/WebAppPoliMusicV4.csproj" Id="a94b3e17-26c5-4f80-b1d3-8e5a7c902b02" />
   </Folder>
+  <Project Path="MicroserviceSongControllerV5/MicroserviceSongControllerV5.csproj" />
   <Project Path="MicroserviceSongV5/MicroserviceSongV5.csproj" />
 </Solution>
