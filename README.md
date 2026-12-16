@@ -2,7 +2,7 @@
 
 Aplicaciones Web Avanzadas · EPN – FIS · GR2SW · Erick Costa
 
-Cuatro versiones de la aplicación PoliMusic sobre la misma base `BDD_PoliMusic` (SQL Server):
+Cinco versiones de la aplicación PoliMusic. Las cuatro primeras usan la base `BDD_PoliMusic` y la V5, la base propia del microservicio `BDD_PoliMusic_Song` (SQL Server):
 
 | Carpeta | Laboratorio | Tecnología | Arquitectura |
 |---|---|---|---|
@@ -10,8 +10,10 @@ Cuatro versiones de la aplicación PoliMusic sobre la misma base `BDD_PoliMusic`
 | `WebAppPoliMusicV2_ASPX_F2.0` | Lab 03 | ASP.NET Web Forms, .NET Framework 2.0 | Monolítica de una capa |
 | `WebAppPoliMusicV3_ASPX_F4.8_NLAYER` | Lab 04 | ASP.NET Web Forms, .NET Framework 4.8 | N-Layer |
 | `WebAppPoliMusicV4_ASPX_ASMX_F4.8` | Labs 07 y 08 | ASMX (SOAP + XML), ASP.NET Web API 2 (REST + XML) y Web Forms, .NET Framework 4.8 | Orientada a servicios |
+| `MicroserviceSongV5` | Lab IIB-03 | ASP.NET Core 10, Minimal API, EF Core 10 | Microservicio |
+| `MicroserviceSongControllerV5` | Lab IIB-03 | ASP.NET Core 10, controladores, EF Core 10 | Microservicio |
 
-La solución `SlnAppPoliMusic.slnx` agrupa la V2, los cuatro proyectos de la V3 y los tres de la V4.
+La solución `SlnAppPoliMusic.slnx` agrupa la V2, los cuatro proyectos de la V3, los tres de la V4 y los dos microservicios de la V5.
 
 ## V3 N-Layer
 
@@ -45,6 +47,20 @@ La aplicación web no se conecta a la base de datos: solo consume los dos servic
 
 - La API responde en XML por defecto y en JSON si el cliente envía `Accept: application/json`. La documentación está en `/Help`.
 - `Song.aspx` muestra una rejilla por consumo: REST, SOAP con objetos y SOAP con `DataSet`.
+
+## V5 Microservicios (Minimal API y Controllers)
+
+Dos microservicios equivalentes sobre la tabla `TBL_SONG` de `BDD_PoliMusic_Song` (script en `BaseDatos/`):
+
+| Proyecto | Estilo | Swagger UI | Rutas |
+|---|---|---|---|
+| `MicroserviceSongV5` | Minimal API (`MapGroup`, `TypedResults`) | `http://localhost:5029/swagger` | `/api/songs` |
+| `MicroserviceSongControllerV5` | `SongsController` con `[ApiController]` | `http://localhost:5065/swagger` | `/api/Songs` |
+
+- Capas: `Models` (entidad `Song` y `SongRequest` validado), `Data` (`PoliMusicSongContext`), `Repositories` (`ISongRepository` registrado con `AddScoped`) y `Endpoints` o `Controllers`.
+- Respuestas: `GET` 200/404, `POST` 201 con `Location` o 400, `PUT` 200/404/400, `DELETE` 204/404.
+- OpenAPI en `/openapi/v1.json` y Swagger UI (Swashbuckle) sobre ese documento.
+- Ejecución: `cd MicroserviceSongV5` (o `MicroserviceSongControllerV5`) y `dotnet run`. Requiere el SDK de .NET 10.
 
 ## Requisitos
 
