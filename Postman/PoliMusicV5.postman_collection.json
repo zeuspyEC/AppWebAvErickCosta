@@ -1,0 +1,395 @@
+{
+  "info": {
+    "name": "PoliMusic V5 - MicroserviceSong (Erick.Costa)",
+    "description": "Pruebas CRUD de los microservicios MicroserviceSongV5 (Minimal API) y MicroserviceSongControllerV5 (Controllers) sobre TBL_SONG.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "minimalUrl",
+      "value": "http://localhost:5029"
+    },
+    {
+      "key": "controllerUrl",
+      "value": "http://localhost:5065"
+    },
+    {
+      "key": "idMinimal",
+      "value": ""
+    },
+    {
+      "key": "idController",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "MicroserviceSongV5 (Minimal API)",
+      "item": [
+        {
+          "name": "1. READ - Listar canciones",
+          "request": {
+            "method": "GET",
+            "url": "{{minimalUrl}}/api/songs"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve un arreglo de canciones', () => pm.expect(pm.response.json()).to.be.an('array').that.is.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. CREATE - Crear canción",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{minimalUrl}}/api/songs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Minimal Erick.Costa\",\n  \"path\": \"../songFiles/postman-minimal-erick-costa.mp3\",\n  \"plays\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "const s = pm.response.json();",
+                  "pm.test('Id generado por SQL Server', () => pm.expect(s.id).to.be.a('number').above(0));",
+                  "pm.test('Cabecera Location con el nuevo id', () => pm.expect(pm.response.headers.get('Location')).to.include('/' + s.id));",
+                  "pm.collectionVariables.set('idMinimal', s.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. READ - Consultar por id",
+          "request": {
+            "method": "GET",
+            "url": "{{minimalUrl}}/api/songs/{{idMinimal}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Es la canción creada', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('idMinimal'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. UPDATE - Actualizar canción",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{minimalUrl}}/api/songs/{{idMinimal}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Minimal Erick.Costa (editada)\",\n  \"path\": \"../songFiles/postman-minimal-erick-costa-v2.mp3\",\n  \"plays\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Reproducciones actualizadas a 30', () => pm.expect(pm.response.json().plays).to.eql(30));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. DELETE - Eliminar canción",
+          "request": {
+            "method": "DELETE",
+            "url": "{{minimalUrl}}/api/songs/{{idMinimal}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('204 No Content', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. READ - Canción eliminada (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{minimalUrl}}/api/songs/{{idMinimal}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404 Not Found', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7. CREATE - Datos inválidos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{minimalUrl}}/api/songs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"path\": \"../songFiles/x.mp3\",\n  \"plays\": -5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Errores de validación por campo', () => { const e = pm.response.json().errors; pm.expect(e).to.have.property('Name'); pm.expect(e).to.have.property('Plays'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MicroserviceSongControllerV5 (Controllers)",
+      "item": [
+        {
+          "name": "1. READ - Listar canciones",
+          "request": {
+            "method": "GET",
+            "url": "{{controllerUrl}}/api/Songs"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Devuelve un arreglo de canciones', () => pm.expect(pm.response.json()).to.be.an('array').that.is.not.empty);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. CREATE - Crear canción",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{controllerUrl}}/api/Songs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Controller Erick.Costa\",\n  \"path\": \"../songFiles/postman-controller-erick-costa.mp3\",\n  \"plays\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "const s = pm.response.json();",
+                  "pm.test('Id generado por SQL Server', () => pm.expect(s.id).to.be.a('number').above(0));",
+                  "pm.test('Cabecera Location con el nuevo id', () => pm.expect(pm.response.headers.get('Location')).to.include('/' + s.id));",
+                  "pm.collectionVariables.set('idController', s.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. READ - Consultar por id",
+          "request": {
+            "method": "GET",
+            "url": "{{controllerUrl}}/api/Songs/{{idController}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Es la canción creada', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('idController'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. UPDATE - Actualizar canción",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{controllerUrl}}/api/Songs/{{idController}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Postman Controller Erick.Costa (editada)\",\n  \"path\": \"../songFiles/postman-controller-erick-costa-v2.mp3\",\n  \"plays\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Reproducciones actualizadas a 30', () => pm.expect(pm.response.json().plays).to.eql(30));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. DELETE - Eliminar canción",
+          "request": {
+            "method": "DELETE",
+            "url": "{{controllerUrl}}/api/Songs/{{idController}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('204 No Content', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. READ - Canción eliminada (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{controllerUrl}}/api/Songs/{{idController}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404 Not Found', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7. CREATE - Datos inválidos (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{controllerUrl}}/api/Songs",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"path\": \"../songFiles/x.mp3\",\n  \"plays\": -5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Errores de validación por campo', () => { const e = pm.response.json().errors; pm.expect(e).to.have.property('Name'); pm.expect(e).to.have.property('Plays'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
